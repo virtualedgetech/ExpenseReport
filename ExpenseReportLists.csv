@@ -1,0 +1,79 @@
+List Name,Display Name,Internal Name,Field Type,Allow Multiple Values,Lookup List,Lookup Display Field,Choices,Choice Pillbox Style,Default Value,Include In Default View,Required,Show On New Form,Show On Edit Form,Show On Display Form,Text Mode,Link Label,Allow Attachments,Member Permissions,Access Group Permissions,Initial Data,Column Formatting,List Type
+Department Approvers,Title,Title,Text,,,,,,,Yes,No,Yes,,,,,No,Unchanged,Read,Yes,,GenericList
+Department Approvers,Department Approver,DepartmentApprover,User,,,,,,,Yes,No,Yes,,,,,No,Unchanged,Read,Yes,,GenericList
+Department Approvers,Approver Enabled,ApproverEnabled,Boolean,,,,,,,Yes,No,Yes,,,,,No,Unchanged,Read,Yes,,GenericList
+Finance Approvers,Title,Title,Text,,,,,,,No,No,No,,,,,No,Unchanged,None,No,,GenericList
+Finance Approvers,Finance Approver,FinanceApprover,User,,,,,,,Yes,No,Yes,,,,,No,Unchanged,None,No,,GenericList
+Finance Approvers,Approver Enabled,ApproverEnabled,Boolean,,,,,,,Yes,No,Yes,,,,,No,Unchanged,None,No,,GenericList
+Expense Categories,Category Name,Title,Text,,,,,,,Yes,No,Yes,,,,,No,Unchanged,Read,Yes,,GenericList
+Expense Categories,Display Order,DisplayOrder,Number,,,,,,,Yes,No,Yes,,,,,No,Unchanged,Read,Yes,,GenericList
+Expense Report Settings,Name,Title,Text,,,,,,,Yes,No,Yes,,,,,No,Unchanged,Read,Yes,,GenericList
+Expense Report Settings,Value,Value,Text,,,,,,,Yes,No,Yes,,,,,No,Unchanged,Read,Yes,,GenericList
+Expense Reports,Expense Report Number,Title,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Employee Name,EmployeeName,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Employee Email,EmployeeEmail,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Home Address,HomeAddress,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Department,Department,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Business Purpose,BusinessPurpose,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Additional Information,AdditionalInformation,Note,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Submitted Date,SubmittedDate,DateTime,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Total Amount,TotalAmount,Currency,,,,,,0,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Report Status,ReportStatus,Choice,,,,"Draft,Submitted,Pending Department Approval,Pending Finance Approval,Approved,Rejected,Canceled,Approval Expired",Solid,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Department Approver Name,DepartmentApproverName,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Department Approver Email,DepartmentApproverEmail,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Department Approval Date,DepartmentApprovalDate,DateTime,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Department Comments,DepartmentComments,Note,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Department Decision,DepartmentDecision,Choice,,,,"Approved,Rejected",Soft,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Finance Approver Name,FinanceApproverName,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Finance Approver Email,FinanceApproverEmail,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Finance Approval Date,FinanceApprovalDate,DateTime,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Finance Comments,FinanceComments,Note,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Finance Decision,FinanceDecision,Choice,,,,"Approved,Rejected",Soft,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Submission ID,SubmissionID,Number,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Approval Cycle,ApprovalCycle,Number,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Approval Start Date,ApprovalStartDate,DateTime,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Current Approver Emails,CurrentApproverEmails,Text,,,,,,,No,No,No,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Department Approval Link,DepartmentApprovalLink,Text,,,,,,,No,No,No,,,,,Yes,Read,None,No,,GenericList
+Expense Reports,Finance Approval Link,FinanceApprovalLink,Text,,,,,,,No,No,No,,,,,Yes,Read,None,No,,GenericList
+Expense Report Items,Expense Report Number,ExpenseReportNumber,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Report Items,Line Number,LineNumber,Number,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Report Items,Expense Date,ExpenseDate,DateTime,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Report Items,Description,Description,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Report Items,Category Name,CategoryName,Lookup,,Expense Categories,Title,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Report Items,Merchant,Merchant,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Report Items,Expense Amount,ExpenseAmount,Currency,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Report Items,Distance (Miles),DistanceMiles,Number,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Report Items,Mileage Rate,MileageRate,Number,,,,,,,Yes,No,Yes,,,,,Yes,Read,None,No,,GenericList
+Expense Report Submissions,Expense Report Number,Title,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submissions,Employee Name,EmployeeName,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submissions,Employee Email,EmployeeEmail,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submissions,Home Address,HomeAddress,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submissions,Department,Department,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submissions,Business Purpose,BusinessPurpose,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submissions,Additional Information,AdditionalInformation,Note,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submissions,Total Amount,TotalAmount,Currency,,,,,,0,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submissions,Report Status,ReportStatus,Choice,,,,"Draft,Submitted,Pending Department Approval,Pending Finance Approval,Approved,Rejected,Canceled,Approval Expired",Solid,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submission Items,Expense Item Number,Title,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submission Items,Expense Report Number,ExpenseReportNumber,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submission Items,Line Number,LineNumber,Number,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submission Items,Expense Date,ExpenseDate,Date,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submission Items,Description,Description,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submission Items,Category Name,CategoryName,Lookup,,Expense Categories,Title,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submission Items,Merchant,Merchant,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submission Items,Expense Amount,ExpenseAmount,Currency,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submission Items,Distance (Miles),DistanceMiles,Number,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submission Items,Mileage Rate,MileageRate,Number,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submission Items,Attachment ID,AttachmentID,Number,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submission Attachments,Attachment Name,Title,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Approval Restarts,Expense Report Number,Title,Text,,,,,,,Yes,No,Yes,,,,,No,Unchanged,None,No,,GenericList
+Expense Report Approval Restarts,Expense Report ID,ExpenseReportID,Number,,,,,,,Yes,No,Yes,,,,,No,Unchanged,None,No,,GenericList
+Expense Report Approval Restarts,Reason,Reason,Text,,,,,,,Yes,No,Yes,,,,,No,Unchanged,None,No,,GenericList
+Expense Report Events,Event Message,Title,Text,,,,,,,Yes,No,Yes,,,,,No,Read,None,No,,GenericList
+Expense Report Events,Event Date Time,EventDateTime,Date,,,,,,,Yes,No,Yes,,,,,No,Read,None,No,,GenericList
+Expense Report Events,Event Type,EventType,Text,,,,,,,Yes,No,Yes,,,,,No,Read,None,No,,GenericList
+Expense Report Events,Severity,Severity,Text,,,,,,,Yes,No,Yes,,,,,No,Read,None,No,,GenericList
+Expense Report Events,Expense Report Number,ExpenseReportNumber,Text,,,,,,,Yes,No,Yes,,,,,No,Read,None,No,,GenericList
+Expense Report Events,Source,Source,Text,,,,,,,Yes,No,Yes,,,,,No,Read,None,No,,GenericList
+Expense Report Events,Additional Details,AdditionalDetails,Note,,,,,,,Yes,No,Yes,,,,,No,Read,None,No,,GenericList
+Expense Report Submission Queue,Expense Report Number,Title,Text,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
+Expense Report Submission Queue,Expense Report Submission ID,ExpenseReportSubmissionID,Number,,,,,,,Yes,No,Yes,,,,,Yes,Read,ContributeOwnItems,No,,GenericList
