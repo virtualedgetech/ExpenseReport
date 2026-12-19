@@ -123,7 +123,7 @@ See [SHAREPOINT.md](SHAREPOINT.md) for additional information.
 The supplied **Install-VETExpenseReport.ps1** script provisions SharePoint.
 Download the solution packages from the [v1.0.0 release](../../releases/tag/v1.0.0);
 they are not stored in the repository files.
-The unmanaged base package, `ExpenseReport_1_0_0_43.zip`,
+The unmanaged base package, `ExpenseReport_1_0_0_44.zip`,
 contains both canvas apps and 12 flows. The employee app saves the submission
 header and expense lines, then creates an **Expense Report Submission Queue**
 item to start processing. The optional PDF merge flow ships separately in

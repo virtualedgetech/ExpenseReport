@@ -38,7 +38,7 @@ for administration and final reporting.
 
 ## Power Platform Solution
 
-The unmanaged base package, `ExpenseReport_1_0_0_43.zip`, includes the
+The unmanaged base package, `ExpenseReport_1_0_0_44.zip`, includes the
 **Expense Report** and **Expense Report Administration** canvas apps and 12
 Power Automate flows. The separate unmanaged
 `ExpenseReportPDFMergeFeature_1_0_0_9.zip` package includes one optional

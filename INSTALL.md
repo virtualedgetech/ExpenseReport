@@ -35,7 +35,7 @@ Download the files from the **Assets** section of the
 [v1.0.0 release](../../releases/tag/v1.0.0) on the GitHub Releases page. The
 solution ZIPs are not stored in the repository files.
 
-- `ExpenseReport_1_0_0_43.zip`: the unmanaged base solution.
+- `ExpenseReport_1_0_0_44.zip`: the unmanaged base solution.
 - `ExpenseReportPDFMergeFeature_1_0_0_9.zip`: the recommended receipt merge
   add-on.
 - **Source code (zip)**: contains the SharePoint installer files
@@ -213,7 +213,7 @@ Configure and enable Department and Finance Approvers before testing.
 
 ## Step 5: Import the Power Platform Solution
 
-Import `ExpenseReport_1_0_0_43.zip` into the target Power Platform environment.
+Import `ExpenseReport_1_0_0_44.zip` into the target Power Platform environment.
 The base solution contains both canvas apps and 12 flows, including standard PDF
 generation. See [FLOWS.md](FLOWS.md) for the inventory.
 
