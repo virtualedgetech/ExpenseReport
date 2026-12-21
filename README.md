@@ -217,21 +217,23 @@ underlying solution architecture.
 
 ## Support
 
-The primary support resource for Expense Report is the
-[Virtual Edge Tech](https://virtualedgetech.com/) website.
+Problems and enhancement requests are tracked on the
+[Virtual Edge Tech](https://virtualedgetech.com/) website, not in GitHub Issues,
+so they can be tracked consistently across applications and installations.
 
-The website provides:
-
-- Frequently Asked Questions (FAQs)
-- Known Problems and current workarounds
-- Troubleshooting guidance
-- Release and support information
-- A way to submit a **Bug Report**
-- A way to submit an **Enhancement Request**
+- [Report a problem](https://virtualedgetech.com/support/report-a-problem)
+- [Request an enhancement](https://virtualedgetech.com/support/request-an-enhancement)
+- [Known issues](https://virtualedgetech.com/support/known-issues)
+- [FAQs and help](https://virtualedgetech.com/support/faqs)
 
 When reporting a problem, include the Expense Report version, the affected
 component, the error message or observed behavior, and relevant Power Apps or
-Power Automate run information when available.
+Power Automate run information when available. Remove credentials, tenant
+identifiers, and personal data from screenshots and logs.
+
+Expense Report is provided free under the MIT License, as is. Every report is
+reviewed, but a fix or response time is not guaranteed. For guaranteed help,
+see [Installation Assistance and Professional Services](#installation-assistance-and-professional-services).
 
 ## Installation Assistance and Professional Services
 
