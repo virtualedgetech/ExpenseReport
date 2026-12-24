@@ -127,8 +127,8 @@ they are not stored in the repository files.
 **We recommend the managed solutions.** They make Expense Report simpler to fix
 and update. Unmanaged versions are included for organizations that need to
 change the apps or flows, but there is a high risk that updating them will fail.
-Anything that was changed then has to be deleted, and the changes recreated by
-hand. See
+To update, you have to delete the unmanaged solutions and all of their
+components by hand, import again, and recreate any changes by hand. See
 [Choose Managed or Unmanaged](INSTALL.md#choose-managed-or-unmanaged).
 
 The base solution contains both canvas apps and 12 flows. The employee app saves the submission
