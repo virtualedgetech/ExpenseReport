@@ -38,11 +38,11 @@ for administration and final reporting.
 
 ## Power Platform Solution
 
-The unmanaged base package, `ExpenseReport_1_0_0_44.zip`, includes the
+The base solution, **ExpenseReport**, includes the
 **Expense Report** and **Expense Report Administration** canvas apps and 12
-Power Automate flows. The separate unmanaged
-`ExpenseReportPDFMergeFeature_1_0_0_9.zip` package includes one optional
-receipt merge flow.
+Power Automate flows. The separate **Expense Report PDF Merge Feature** solution
+includes one optional receipt merge flow. Both are released as managed
+(recommended) and unmanaged packages.
 See [INSTALL.md](INSTALL.md) for test import steps and [FLOWS.md](FLOWS.md) for
 the flow inventory.
 
@@ -220,8 +220,9 @@ flow, **ERMAIN - Generate Expense Approval Action Report**, runs daily at
 12:00 UTC and emails Finance Approvers a summary of approvals that need action.
 
 Scheduled flows use UTC so their run times do not shift with daylight saving
-time. Administrators can change each flow's Recurrence trigger to a local time
-zone; an upgrade that replaces the flow restores the default schedule.
+time. Changing a flow's Recurrence trigger is a change to the solution. Keep the
+default schedules with the managed solutions. With the unmanaged solutions, a
+changed schedule must be set again after an update.
 
 Department and Finance share a 14-calendar-day approval window measured from
 the start of the current approval cycle. Finance has the time remaining when
