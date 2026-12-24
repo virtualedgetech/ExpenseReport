@@ -32,21 +32,46 @@ Installation consists of the following major activities:
 ## Gather the Installation Files
 
 Download the files from the **Assets** section of the
-[v1.0.0 release](../../releases/tag/v1.0.0) on the GitHub Releases page. The
+[latest release](../../releases/latest) on the GitHub Releases page. The
 solution ZIPs are not stored in the repository files.
 
-- `ExpenseReport_1_0_0_44.zip`: the unmanaged base solution.
-- `ExpenseReportPDFMergeFeature_1_0_0_9.zip`: the recommended receipt merge
-  add-on.
+- `ExpenseReport_<version>_managed.zip`: the managed base solution.
+  **Recommended.**
+- `ExpenseReportPDFMergeFeature_<version>_managed.zip`: the managed receipt
+  merge add-on. Recommended.
+- `ExpenseReport_<version>.zip` and `ExpenseReportPDFMergeFeature_<version>.zip`:
+  the unmanaged versions of the same solutions, for organizations that will
+  change the apps or flows.
 - **Source code (zip)**: contains the SharePoint installer files
   `Install-VETExpenseReport.ps1` and `ExpenseReportLists.csv`.
 
 Extract the source code ZIP and keep the two installer files in the same
 folder. Do not extract the solution ZIPs; import them intact.
 
-The solution is unmanaged so that administrators can adjust the apps and flows
-for their organization. Customizations made in the target environment are
-overwritten when a later version of the solution is imported.
+### Choose Managed or Unmanaged
+
+**Use the managed solutions unless you need to change the apps or flows.**
+They make Expense Report simpler to fix and update.
+
+| | Managed (recommended) | Unmanaged |
+| --- | --- | --- |
+| Best for | Using Expense Report as supplied | Changing the apps or flows |
+| Updating | Import the new release over the current one | High risk that the update fails |
+| Your changes | Settings are kept. Do not edit the apps or flows. | Must be recreated by hand after an update |
+| Uninstalling | Deleting the solution removes the apps and flows | Each app and flow must be deleted by hand |
+
+> **Warning:** If you use the unmanaged solutions, there is a high risk that
+> updating Expense Report will fail. You will then have to delete every app and
+> flow that was changed before importing the new release, and recreate your
+> changes to the Power Apps applications and Power Automate flows by hand.
+
+You can still select connections, set environment variables, share the apps,
+and use every setting in the **Expense Report Administration** application with
+the managed solutions.
+
+Use the same type for the base solution and the add-on. A managed solution
+cannot be imported into an environment that contains its unmanaged version. See
+[Switch from Unmanaged to Managed](#switch-from-unmanaged-to-managed).
 
 ## Prerequisites
 
@@ -213,7 +238,9 @@ Configure and enable Department and Finance Approvers before testing.
 
 ## Step 5: Import the Power Platform Solution
 
-Import `ExpenseReport_1_0_0_44.zip` into the target Power Platform environment.
+Import the base solution you chose under
+[Choose Managed or Unmanaged](#choose-managed-or-unmanaged) into the target
+Power Platform environment. `ExpenseReport_<version>_managed.zip` is recommended.
 The base solution contains both canvas apps and 12 flows, including standard PDF
 generation. See [FLOWS.md](FLOWS.md) for the inventory.
 
@@ -364,7 +391,9 @@ run from the flow's run history.
 
 1. In Power Apps, select the same environment as the base solution, then
    select **Solutions** > **Import solution**.
-2. Browse to `ExpenseReportPDFMergeFeature_1_0_0_9.zip` and select **Next**.
+2. Browse to `ExpenseReportPDFMergeFeature_<version>_managed.zip` and select
+   **Next**. If you installed the unmanaged base solution, use the unmanaged
+   add-on, `ExpenseReportPDFMergeFeature_<version>.zip`.
 3. On the **Connections** page:
    - For **Expense Report - SharePoint**, select the same SharePoint connection
      used by the base solution.
@@ -464,7 +493,10 @@ deployed schema with **ExpenseReportLists.csv**.
 
 After importing the exact solution ZIP you plan to deploy, open the employee
 app in Power Apps Studio. In **App checker**, select **Recheck all** and review
-**Formulas**. Resolve any formula errors before continuing.
+**Formulas**. Resolve any formula errors before continuing. If you installed
+the managed solution, close Power Apps Studio without saving, and report
+formula errors to [Virtual Edge Tech](https://virtualedgetech.com/support/report-a-problem)
+instead of editing the app.
 
 Open the Expense Report application and confirm that:
 
@@ -535,19 +567,124 @@ users, approvers, and administrators. Apply the same
 [SharePoint roles](#configure-sharepoint-site-access) to the rollout accounts
 or groups.
 
-## Updating or Reinstalling Expense Report
+## Updating Expense Report
 
-Do not use `-Force` as a normal upgrade mechanism unless release-specific
-instructions explicitly require Expense Report data to be recreated.
+Read the release notes before you update. They say whether a release needs extra
+steps, such as a change to a SharePoint list. Update when no one is submitting
+or approving reports, because flows turn off briefly during an import.
 
-Because `-Force` can remove existing SharePoint data, production upgrades should
-preserve the existing Expense Report lists whenever possible.
+Updating does not require the SharePoint installer. Your settings and reports
+stay in the existing SharePoint lists.
 
-Existing lists are skipped without `-Force`; their schema, permissions, and
-seed data are not updated by rerunning this installer. Inspect a partially
-completed installation before retrying, because completed changes remain.
+> **Warning:** Do not run the installer with `-Force` to update. It can delete
+> your Expense Report data. Without `-Force`, the installer skips existing lists
+> and does not update their schema, permissions, or seed data.
 
-Upgrade instructions will be provided with each later release.
+### Update a Managed Installation
+
+1. Sign in to Power Apps with the account that was used to install Expense
+   Report, and select the same environment.
+2. Select **Solutions** > **Import solution**, and browse to the new
+   `ExpenseReport_<version>_managed.zip`.
+3. Keep the default **Upgrade** action. If you are prompted for connections or
+   environment variables, select the ones you already use.
+4. Select **Import** and wait for it to finish.
+5. If you use the PDF Merge add-on and the release includes a new version, import
+   `ExpenseReportPDFMergeFeature_<version>_managed.zip` the same way.
+6. Confirm that all Expense Report flows are turned on, then submit and approve a
+   test report.
+
+Do not edit the managed apps or flows. An edited app or flow keeps using the
+edited version, so the update does not take effect for it. If one was edited,
+open its **Solution layers**, remove the unmanaged layer, and test again.
+
+### Update an Unmanaged Installation
+
+There is a high risk that updating an unmanaged installation will fail if any
+app or flow was changed. Consider
+[switching to the managed solutions](#switch-from-unmanaged-to-managed) instead.
+
+1. Finish pending approvals.
+2. Write down every change made to the apps and flows. You will have to recreate
+   them by hand.
+3. Export each solution as **Unmanaged** and keep the files as a reference copy.
+4. Open the **ExpenseReport** solution and delete each app and flow that was
+   changed. Select **Delete from this environment**, not **Remove from this
+   solution**.
+5. Import the new unmanaged packages, base solution first. Select the
+   connections, SharePoint site, and lists you already use.
+6. Select **Publish all customizations**, and confirm that all flows are turned
+   on.
+7. Recreate your changes.
+8. Share any app you deleted again, and set up
+   [run-only access](#grant-run-only-access-to-the-application-flows) for any
+   application flow you deleted.
+9. Submit and approve a test report.
+
+### Switch from Unmanaged to Managed
+
+Your settings and reports are stored in SharePoint and are not part of the
+solutions. Keep the SharePoint site, and do not run the installer again.
+
+1. Finish pending approvals. Deleting the flows stops any approval that is still
+   running.
+2. Export the unmanaged solutions as a reference copy, and write down any changes
+   you made. Changes do not carry over to the managed solutions.
+3. Write down the environment variable values and who each app is shared with.
+4. Remove the unmanaged installation as described in
+   [Uninstall an Unmanaged Installation](#uninstall-an-unmanaged-installation).
+   Keep the connections.
+5. Import `ExpenseReport_<version>_managed.zip`, then the managed add-on if you
+   use it. Select the same connections, SharePoint site, and lists.
+6. Share the apps again and set up
+   [run-only access](#grant-run-only-access-to-the-application-flows).
+7. Confirm that all flows are turned on, then submit and approve a test report.
+
+### If a SharePoint List Was Deleted and Recreated
+
+A recreated list is a new list to Power Automate, even when it has the same
+name. Flows that start from the old list may stop starting, or report "Cannot
+use the changeToken from one object against a different object."
+
+If the list was deleted by mistake, restore it from the SharePoint recycle bin
+instead. If it was recreated, the preferred fix is to import the solution again
+as new:
+
+- **Managed:** Delete the managed solutions, add-on first, and import them again.
+  Select the recreated list when you are prompted for environment variables.
+  Then share the apps and set up run-only access again.
+- **Unmanaged:** Set the environment variable to the recreated list, delete each
+  flow that starts from the list, and import the solution again. Recreate any
+  changes by hand.
+
+## Uninstalling Expense Report
+
+Finish pending approvals and save the records you need to keep before you
+start. Uninstalling does not delete the SharePoint site, lists, or documents.
+
+### Uninstall a Managed Installation
+
+1. In Power Apps, select **Solutions**.
+2. If you installed the PDF Merge add-on, delete **Expense Report PDF Merge
+   Feature** first.
+3. Delete **ExpenseReport**. This removes its apps and flows.
+
+### Uninstall an Unmanaged Installation
+
+Deleting an unmanaged solution leaves its apps and flows in the environment.
+Delete them first, and select **Delete from this environment** for each one.
+
+1. Turn off all Expense Report flows.
+2. If you installed the PDF Merge add-on, delete its flow.
+3. Delete the two apps.
+4. Delete the flows in this order: ERMAIN, ERAPP, ERCHILD, UTIL. If a flow can't
+   be deleted, another flow still uses it. Delete that one first.
+5. Delete the environment variables and connection references that no other
+   application uses.
+6. Delete the add-on solution, then the **ExpenseReport** solution.
+
+> **Warning:** Do not delete the SharePoint site, lists, or documents until you
+> have saved and checked the records your organization must keep.
 
 ## Troubleshooting
 

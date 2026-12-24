@@ -20,9 +20,9 @@ The Expense Report flows use the following naming conventions:
 
 ## Flow Inventory
 
-The 12 flows below are included in the unmanaged
-`ExpenseReport_1_0_0_44.zip` base solution. The independent merge flow ships in
-`ExpenseReportPDFMergeFeature_1_0_0_9.zip`.
+The 12 flows below are included in the **ExpenseReport** base solution. The
+independent merge flow ships in the **Expense Report PDF Merge Feature**
+solution.
 
 | Flow | Type | Purpose |
 |---|---|---|

@@ -121,13 +121,20 @@ See [SHAREPOINT.md](SHAREPOINT.md) for additional information.
 ## Installation
 
 The supplied **Install-VETExpenseReport.ps1** script provisions SharePoint.
-Download the solution packages from the [v1.0.0 release](../../releases/tag/v1.0.0);
+Download the solution packages from the [latest release](../../releases/latest);
 they are not stored in the repository files.
-The unmanaged base package, `ExpenseReport_1_0_0_44.zip`,
-contains both canvas apps and 12 flows. The employee app saves the submission
+
+**We recommend the managed solutions.** They make Expense Report simpler to fix
+and update. Unmanaged versions are included for organizations that need to
+change the apps or flows, but there is a high risk that updating them will fail.
+Anything that was changed then has to be deleted, and the changes recreated by
+hand. See
+[Choose Managed or Unmanaged](INSTALL.md#choose-managed-or-unmanaged).
+
+The base solution contains both canvas apps and 12 flows. The employee app saves the submission
 header and expense lines, then creates an **Expense Report Submission Queue**
 item to start processing. The optional PDF merge flow ships separately in
-`ExpenseReportPDFMergeFeature_1_0_0_9.zip`.
+the **Expense Report PDF Merge Feature** solution.
 
 See [INSTALL.md](INSTALL.md) for complete installation and validation
 instructions.
